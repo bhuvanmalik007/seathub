@@ -26,7 +26,7 @@ holds release their tickets. The system must never oversell.
 ## Status
 
 - [x] 0. Tooling, scaffold, GitHub repo
-- [ ] 1. NestJS fundamentals
+- [x] 1. NestJS fundamentals
 - [ ] 2. Postgres in Docker
 - [ ] 3. Prisma and the first migration
 - [ ] 4. Events CRUD API
@@ -145,3 +145,4 @@ holds release their tickets. The system must never oversell.
 Short notes after each step: what surprised you, what broke, what you'd do differently.
 
 - Step 0: Nest CLI's optional observability add-on broke `npm install`; re-scaffolded without it. Moved to Node 26.
+- Step 1: A controller belongs to its feature module only; registering it in `AppModule` too didn't fail, so nothing flagged it. Env vars are always strings, and `get<number>()` doesn't convert them, so validate and coerce at startup (Zod). Editor formatting didn't follow `.prettierrc` at first; check with `prettier --check`.
